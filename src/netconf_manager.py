@@ -2,12 +2,13 @@ from ncclient import manager
 
 def build_vlan_payload(iface_num, vlan_id, ip_addr, mask, desc):
     """Generates Cisco IOS XE YANG XML payload for an 802.1Q VLAN sub-interface."""
+    subinterface_name = f"{iface_num}.{vlan_id}"
     return f"""
     <config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
       <native xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-native">
         <interface>
           <GigabitEthernet>
-            <name>{iface_num}</name>
+            <name>{subinterface_name}</name>
             <description>{desc}</description>
             <encapsulation>
               <dot1Q>
