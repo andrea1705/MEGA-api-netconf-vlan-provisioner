@@ -12,7 +12,7 @@ pipeline {
                     if (isUnix()) {
                         sh 'python3 -m venv venv && . venv/bin/activate && pip install -r requirements.txt'
                     } else {
-                        bat 'python -m venv venv && venv\\Scripts\\pip install -r requirements.txt'
+                        bat '"C:\\Users\\ACER\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe" -m venv venv && venv\\Scripts\\pip install -r requirements.txt'
                     }
                 }
             }
