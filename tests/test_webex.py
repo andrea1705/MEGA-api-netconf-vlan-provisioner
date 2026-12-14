@@ -17,5 +17,18 @@ class TestWebexNotifier(unittest.TestCase):
         self.assertEqual(code, 200)
         mock_post.assert_called_once()
 
+    @patch("src.webex_notifier.requests.post")
+    def test_summary_contains_ticket_details(self, mock_post):
+        mock_post.return_value.status_code = 200
+
+        send_deployment_summary("t", "r", [{
+            "ticket_id": "REQ-101", "interface": "2",
+            "vlan_id": 20, "ip_address": "192.168.20.1", "success": True
+        }])
+
+        markdown = mock_post.call_args.kwargs["json"]["markdown"]
+        for expected in ("REQ-101", "20", "192.168.20.1", "SUCCESS"):
+            self.assertIn(expected, markdown)
+
 if __name__ == "__main__":
     unittest.main()
