@@ -5,9 +5,9 @@ from src.netconf_manager import build_vlan_payload, apply_vlan_config
 class TestNetconfManager(unittest.TestCase):
     def test_build_vlan_payload_contains_vlan_and_ip(self):
     xml = build_vlan_payload("2", 20, "192.168.20.1", "255.255.255.0", "Eng-VLAN")
-    self.assertIn("<name>1/0/2</name>", xml)
-    self.assertIn("<vlan>20</vlan>", xml)
-    self.assertIn("Eng-VLAN", xml)
+        self.assertIn("<name>1/0/2</name>", xml)
+        self.assertIn("<vlan>20</vlan>", xml)
+        self.assertIn("Eng-VLAN", xml)
 
     @patch("src.netconf_manager.manager.connect")
     def test_apply_vlan_config_calls_edit_config(self, mock_connect):
