@@ -261,3 +261,5 @@ Team MEGA, 4ITB, College of Information and Computing Sciences, University of Sa
 | Matthew Benedict A. Olanda | Scrum Recorder / Documentation Lead |
 | Geoff Kristian R. Mendoza | GitHub Repository Manager |
 | Enrico Luis D. Cuyco | Lead Developer |
+
+<!-- live demo build -->
